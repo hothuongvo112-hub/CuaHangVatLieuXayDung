@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Gaming - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Cố Định -->
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <h2>VORTEX GAMING</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+            <div class="menu-label">MENU CHÍNH</div>
+            <ul class="sidebar-menu">
+<<<<<<< HEAD
+                <li class="active" onclick="switchPage('dashboard', this)">
+                    <span class="menu-icon"></span> Dashboard
+                </li>
+                <li onclick="switchPage('san-pham', this)">
+                    <span class="menu-icon"></span> Sản phẩm
+                </li>
+                <li onclick="switchPage('don-hang', this)">
+                    <span class="menu-icon"></span> Đơn hàng
+                </li>
+                <li onclick="switchPage('khach-hang', this)">
+                    <span class="menu-icon"></span> Khách hàng
+                </li>
+                <li onclick="switchPage('danh-muc', this)">
+                    <span class="menu-icon"></span> Danh mục
+                </li>
+                <li onclick="switchPage('thong-ke', this)">
+                    <span class="menu-icon"></span> Thống kê
+                </li>
+                <li onclick="switchPage('cai-dat', this)">
+                    <span class="menu-icon"></span> Cài đặt
+                </li>
+=======
+                <li class="active" onclick="switchPage('dashboard', this)">Dashboard</li>
+                <li onclick="switchPage('san-pham', this)">Sản phẩm & Biến thể</li>
+                <li onclick="switchPage('don-hang', this)">Đơn hàng</li>
+                <li onclick="switchPage('khach-hang', this)">Khách hàng</li>
+                <li onclick="switchPage('danh-muc', this)">Danh mục</li>
+                <li onclick="switchPage('thong-ke', this)">Thống kê</li>
+                <li onclick="switchPage('cai-dat', this)">Cài đặt</li>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+            </ul>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-avatar-red">AD</div>
+            <div class="user-info">
+                <div class="user-name">Admin</div>
+                <div class="user-role">Quản trị viên</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khung Nội Dung Chính -->
+    <div class="main-wrapper">
+        <!-- Header Cố Định -->
+        <div class="header">
+            <div class="header-breadcrumb">
+                <p id="page-subheading">Trang chủ / Dashboard</p>
+                <h1 id="page-heading">Tổng quan</h1>
+            </div>
+            <div class="header-actions">
+                <button class="header-icon-btn">🔔</button>
+                <button class="header-icon-btn">+</button>
+                <div class="header-avatar">A</div>
+                <div class="header-user-text">
+                    <strong>Admin</strong>
+                    <small>Quản trị viên</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vùng Nội Dung Trượt -->
+        <div class="content">
+
+            <!-- 1. TRANG DASHBOARD -->
+            <div id="dashboard" class="page-section active">
+                <div class="section-title-bar">
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Xin chào! Đây là tình hình hoạt động của cửa hàng.</p>
+                    </div>
+<<<<<<< HEAD
+                    <button class="btn-outline-sm">Tháng này ▾</button>
+=======
+                    <!-- Lọc theo Tháng/Năm -->
+                    <div style="display: flex; gap: 10px;">
+                        <select class="form-select" id="filter-month" onchange="updateDashboardCharts()">
+                            <option value="1">Tháng 1</option><option value="2">Tháng 2</option><option value="3">Tháng 3</option><option value="4">Tháng 4</option><option value="5">Tháng 5</option><option value="6">Tháng 6</option><option value="7">Tháng 7</option><option value="8">Tháng 8</option><option value="9">Tháng 9</option><option value="10" selected>Tháng 10</option><option value="11">Tháng 11</option><option value="12">Tháng 12</option>
+                        </select>
+                        <select class="form-select" id="filter-year" onchange="updateDashboardCharts()">
+                            <option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option>
+                        </select>
+                    </div>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                </div>
+
+                <div class="stats-grid-4">
+                    <div class="stat-card">
+                        <span class="stat-label">Doanh thu</span>
+                        <h2 class="stat-value">125.500.000đ</h2>
+                        <span class="stat-sub green">↑ 12,5% so với tháng trước</span>
+                    </div>
+                    <div class="stat-card">
+<<<<<<< HEAD
+                        <span class="stat-label">Đơn hàng</span>
+=======
+                        <span class="stat-label">Doanh số (Đơn hàng)</span>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                        <h2 class="stat-value">248</h2>
+                        <span class="stat-sub green">↑ 8,2% so với tháng trước</span>
+                    </div>
+                    <div class="stat-card">
+<<<<<<< HEAD
+                        <span class="stat-label">Sản phẩm</span>
+=======
+                        <span class="stat-label">Sản phẩm (Biến thể)</span>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                        <h2 class="stat-value">156</h2>
+                        <span class="stat-sub gray">Đang kinh doanh</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Khách hàng</span>
+                        <h2 class="stat-value">1.284</h2>
+                        <span class="stat-sub green">↑ 6,4% so với tháng trước</span>
+                    </div>
+                </div>
+
+                <div class="grid-2-col" style="margin-top: 20px;">
+<<<<<<< HEAD
+                    <div class="card">
+                        <h3>Hoạt động gần đây</h3>
+                        <p class="card-subtitle">Một số cập nhật mới nhất trong cửa hàng</p>
+                        <ul class="activity-list">
+                            <li>
+                                <span class="badge-icon green">✓</span>
+                                <div><strong>Đơn hàng #DH1028 đã được tạo</strong><br><small>Khách hàng Nguyễn Minh Anh • 10 phút trước</small></div>
+                            </li>
+                            <li>
+                                <span class="badge-icon blue">+</span>
+                                <div><strong>Sản phẩm mới được thêm vào kho</strong><br><small>Lenovo Legion 5 • 35 phút trước</small></div>
+                            </li>
+                            <li>
+                                <span class="badge-icon yellow">!</span>
+                                <div><strong>Có đơn hàng đang chờ xác nhận</strong><br><small>18 đơn hàng cần được kiểm tra</small></div>
+                            </li>
+                            <li>
+                                <span class="badge-icon red">+</span>
+                                <div><strong>Tồn kho thấp cần được chú ý</strong><br><small>12 sản phẩm sắp hết hàng</small></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Truy cập nhanh</h3>
+                        <p class="card-subtitle">Các chức năng thường dùng</p>
+                        <div class="quick-link-list">
+                            <div class="quick-item" onclick="openEditForm('san-pham')">
+                                <span class="q-icon red">+</span>
+                                <div><strong>Thêm sản phẩm</strong><br><small>Tạo sản phẩm mới trong cửa hàng</small></div>
+                            </div>
+                            <div class="quick-item" onclick="switchPage('don-hang', document.querySelectorAll('.sidebar-menu li')[2])">
+                                <span class="q-icon blue">📦</span>
+                                <div><strong>Quản lý đơn hàng</strong><br><small>Kiểm tra và cập nhật đơn hàng</small></div>
+                            </div>
+                            <div class="quick-item" onclick="switchPage('khach-hang', document.querySelectorAll('.sidebar-menu li')[3])">
+                                <span class="q-icon green">👤</span>
+                                <div><strong>Danh sách khách hàng</strong><br><small>Xem thông tin khách hàng</small></div>
+                            </div>
+                            <div class="quick-item" onclick="switchPage('san-pham', document.querySelectorAll('.sidebar-menu li')[1])">
+                                <span class="q-icon yellow">📊</span>
+                                <div><strong>Kiểm tra tồn kho</strong><br><small>Theo dõi sản phẩm sắp hết hàng</small></div>
+=======
+                    <!-- Biểu đồ doanh thu doanh số -->
+                    <div class="card">
+                        <h3>Biểu đồ Doanh thu & Doanh số</h3>
+                        <p class="card-subtitle">Thống kê theo mốc thời gian đã chọn</p>
+                        <div style="position: relative; height: 220px; margin-top: 15px; border-left: 2px solid #ddd; border-bottom: 2px solid #ddd; padding: 10px 0 0 10px; display: flex; align-items: flex-end; justify-content: space-around;" id="chart-container"></div>
+                        <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px; font-size: 0.8rem;">
+                            <span style="display: flex; align-items: center; gap: 5px;"><i style="width: 12px; height: 12px; background: var(--primary-red); display: inline-block; border-radius: 2px;"></i> Doanh thu</span>
+                            <span style="display: flex; align-items: center; gap: 5px;"><i style="width: 12px; height: 12px; background: #3b82f6; display: inline-block; border-radius: 2px;"></i> Doanh số (Số đơn)</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Truy cập nhanh</h3>
+                        <p class="card-subtitle">Các chức năng thường dùng</p>
+                        <div class="quick-link-list" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                            <div class="quick-item" onclick="openEditForm('san-pham')" style="cursor:pointer; display:flex; gap:10px; align-items:center; padding:10px; background:#f9f9f9; border-radius:6px;">
+                                <span style="background:var(--light-red); color:var(--primary-red); padding:6px 10px; border-radius:4px; font-weight:bold;">+</span>
+                                <div><strong>Thêm sản phẩm/biến thể</strong><br><small>Tạo mới mặt hàng</small></div>
+                            </div>
+                            <div class="quick-item" onclick="switchPage('don-hang', document.querySelectorAll('.sidebar-menu li')[2])" style="cursor:pointer; display:flex; gap:10px; align-items:center; padding:10px; background:#f9f9f9; border-radius:6px;">
+                                <span style="background:#dbeafe; color:#1d4ed8; padding:6px 10px; border-radius:4px; font-weight:bold;">📦</span>
+                                <div><strong>Quản lý đơn hàng</strong><br><small>Kiểm tra & duyệt đơn</small></div>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+<<<<<<< HEAD
+                <div class="card" style="margin-top: 20px; margin-bottom: 30px;">
+                    <div class="card-header-flex">
+                        <h3>Đơn hàng gần đây</h3>
+=======
+                <!-- Đơn hàng chờ xử lý (Tăng dần theo thời gian) -->
+                <div class="card" style="margin-top: 20px; margin-bottom: 30px;">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3>Đơn hàng chờ xử lý</h3>
+                            <p class="card-subtitle">Sắp xếp tăng dần theo thời gian (Đơn cũ nhất lên đầu)</p>
+                        </div>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                        <button class="link-btn-red" onclick="switchPage('don-hang', document.querySelectorAll('.sidebar-menu li')[2])">Xem tất cả →</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>MÃ ĐƠN</th>
+<<<<<<< HEAD
+                                <th>KHÁCH HÀNG</th>
+                                <th>NGÀY ĐẶT</th>
+                                <th>TỔNG TIỀN</th>
+                                <th>TRẠNG THÁI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#DH1028</strong></td>
+                                <td>Nguyễn Minh Anh</td>
+                                <td>10/10/2026</td>
+                                <td><strong>28.990.000đ</strong></td>
+                                <td><span class="badge-status yellow">Chờ xác nhận</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#DH1027</strong></td>
+                                <td>Trần Quốc Bảo</td>
+                                <td>09/10/2026</td>
+                                <td><strong>15.490.000đ</strong></td>
+                                <td><span class="badge-status blue">Đang giao</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#DH1026</strong></td>
+                                <td>Lê Hoàng Yến</td>
+                                <td>09/10/2026</td>
+                                <td><strong>4.290.000đ</strong></td>
+                                <td><span class="badge-status green">Hoàn thành</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#DH1025</strong></td>
+                                <td>Phạm Gia Huy</td>
+                                <td>08/10/2026</td>
+                                <td><strong>22.500.000đ</strong></td>
+                                <td><span class="badge-status red">Đã hủy</span></td>
+                            </tr>
+                        </tbody>
+=======
+                                <th>KHÁCH HÀNG & ĐỊA CHỈ</th>
+                                <th>NGÀY ĐẶT (THỜI GIAN)</th>
+                                <th>TỔNG TIỀN</th>
+                                <th>THANH TOÁN</th>
+                                <th>TRẠNG THÁI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pending-orders-tbody"></tbody>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                    </table>
+                </div>
+            </div>
+
+<<<<<<< HEAD
+            <!-- 2. TRANG QUẢN LÝ SẢN PHẨM -->
+=======
+            <!-- 2. TRANG QUẢN LÝ SẢN PHẨM & BIẾN THỂ -->
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+            <div id="san-pham" class="page-section">
+                <div class="card">
+                    <div class="card-header-flex">
+                        <div>
+<<<<<<< HEAD
+                            <h2>Quản lý sản phẩm</h2>
+                            <p class="card-subtitle">Quản lý toàn bộ sản phẩm trong cửa hàng</p>
+                        </div>
+                        <button class="btn-primary-red" onclick="openEditForm('san-pham')">+ Thêm sản phẩm mới</button>
+                    </div>
+
+                    <div class="stats-grid-4-sm" style="margin: 15px 0;">
+                        <div class="stat-box-sm">
+                            <div class="box-icon blue">📦</div>
+                            <div><small>Tổng sản phẩm</small><h3>248</h3></div>
+                        </div>
+                        <div class="stat-box-sm">
+                            <div class="box-icon green">🏷️</div>
+                            <div><small>Đang kinh doanh</small><h3>221</h3></div>
+                        </div>
+                        <div class="stat-box-sm">
+                            <div class="box-icon yellow">📈</div>
+                            <div><small>Sắp hết hàng</small><h3>12</h3></div>
+                        </div>
+                        <div class="stat-box-sm">
+                            <div class="box-icon gray">⭕</div>
+                            <div><small>Ngừng kinh doanh</small><h3>15</h3></div>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar">
+                        <input type="text" class="form-input" placeholder="🔍 Tìm tên sản phẩm hoặc mã SKU...">
+                        <select class="form-select"><option>Tất cả danh mục</option></select>
+                        <select class="form-select"><option>Trạng thái</option></select>
+                        <button class="btn-outline-sm">Bộ lọc khác</button>
+                        <button class="btn-light-red">Đặt lại bộ lọc</button>
+                    </div>
+
+                    <div class="table-frame">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SẢN PHẨM</th>
+                                    <th>DANH MỤC</th>
+                                    <th>GIÁ BÁN</th>
+                                    <th>TỒN KHO</th>
+                                    <th>TRẠNG THÁI</th>
+                                    <th>THAO TÁC</th>
+                                </tr>
+=======
+                            <h2>Quản lý sản phẩm & Biến thể (Variant)</h2>
+                            <p class="card-subtitle">Hiển thị toàn bộ các biến thể màu sắc, cấu hình chi tiết (30 biến thể)</p>
+                        </div>
+                        <button class="btn-primary-red" onclick="openEditForm('san-pham')">+ Thêm biến thể mới</button>
+                    </div>
+                    <div class="table-frame">
+                        <table>
+                            <thead>
+                                <tr><th>BIẾN THỂ SẢN PHẨM (VARIANT)</th><th>SKU</th><th>DANH MỤC</th><th>GIÁ BÁN</th><th>TỒN KHO</th><th>HIỂN THỊ</th><th>THAO TÁC</th></tr>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                            </thead>
+                            <tbody id="product-tbody"></tbody>
+                        </table>
+                    </div>
+<<<<<<< HEAD
+
+                    <div class="pagination-container">
+                        <span id="product-page-info">Hiển thị 1–6 trong 248 sản phẩm</span>
+                        <div class="pagination-btns" id="product-pagination"></div>
+                    </div>
+=======
+                    <div class="pagination-container"><span id="product-page-info"></span><div class="pagination-btns" id="product-pagination"></div></div>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                </div>
+            </div>
+
+            <!-- 3. TRANG QUẢN LÝ ĐƠN HÀNG -->
+            <div id="don-hang" class="page-section">
+                <div class="card">
+                    <div class="card-header-flex">
+                        <div>
+<<<<<<< HEAD
+                            <h2>Quản lý đơn hàng</h2>
+                            <p class="card-subtitle">Theo dõi, xác nhận và xử lý đơn hàng của khách hàng.</p>
+                        </div>
+                        <button class="btn-primary-red">↓ Xuất báo cáo</button>
+                    </div>
+
+                    <div class="stats-grid-4-sm" style="margin: 15px 0;">
+                        <div class="stat-box-sm">
+                            <div class="box-icon blue">📄</div>
+                            <div><small>Tổng đơn hàng</small><h3>1.250</h3><small style="color:#aaa">Tất cả đơn hàng</small></div>
+                        </div>
+                        <div class="stat-box-sm">
+                            <div class="box-icon yellow">🕒</div>
+                            <div><small>Chờ xác nhận</small><h3>28</h3><small style="color:#aaa">Cần xử lý</small></div>
+                        </div>
+                        <div class="stat-box-sm">
+                            <div class="box-icon blue">➔</div>
+                            <div><small>Đang giao</small><h3>46</h3><small style="color:#aaa">Đang vận chuyển</small></div>
+                        </div>
+                        <div class="stat-box-sm">
+                            <div class="box-icon green">✓</div>
+                            <div><small>Đã hoàn thành</small><h3>980</h3><small style="color:#aaa">Giao thành công</small></div>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar">
+                        <input type="text" class="form-input" placeholder="🔍 Tìm mã đơn hoặc tên khách hàng...">
+                        <select class="form-select"><option>Tất cả trạng thái</option></select>
+                        <select class="form-select"><option>Tất cả thanh toán</option></select>
+                        <input type="text" class="form-input" value="Từ ngày — Đến ngày 📅" style="max-width: 200px;">
+                    </div>
+
+                    <div class="table-frame">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>MÃ ĐƠN / KHÁCH HÀNG</th>
+                                    <th>NGÀY ĐẶT</th>
+                                    <th>TỔNG TIỀN</th>
+                                    <th>THANH TOÁN</th>
+                                    <th>TRẠNG THÁI</th>
+                                    <th>THAO TÁC</th>
+                                </tr>
+=======
+                            <h2>Quản lý đơn hàng (25 đơn hàng)</h2>
+                            <p class="card-subtitle">Theo dõi, xác nhận và xử lý đơn hàng chi tiết.</p>
+                        </div>
+                        <button class="btn-primary-red">↓ Xuất báo cáo</button>
+                    </div>
+                    <div class="table-frame">
+                        <table>
+                            <thead>
+                                <tr><th>MÃ ĐƠN & KHÁCH HÀNG</th><th>NGÀY ĐẶT</th><th>TỔNG TIỀN</th><th>THANH TOÁN</th><th>TRẠNG THÁI THANH TOÁN</th><th>TRẠNG THÁI ĐƠN</th><th>THAO TÁC</th></tr>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                            </thead>
+                            <tbody id="order-tbody"></tbody>
+                        </table>
+                    </div>
+<<<<<<< HEAD
+
+                    <div class="pagination-container">
+                        <span id="order-page-info">Hiển thị 1–6 trong 1.250 đơn hàng</span>
+                        <div class="pagination-btns" id="order-pagination"></div>
+                    </div>
+=======
+                    <div class="pagination-container"><span id="order-page-info"></span><div class="pagination-btns" id="order-pagination"></div></div>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                </div>
+            </div>
+
+            <!-- 4. KHÁCH HÀNG -->
+            <div id="khach-hang" class="page-section">
+                <div class="card">
+<<<<<<< HEAD
+                    <div class="card-header-flex">
+                        <div>
+                            <h2>Quản lý khách hàng</h2>
+                            <p class="card-subtitle">Danh sách tài khoản thành viên cửa hàng</p>
+                        </div>
+                        <button class="btn-primary-red" onclick="openEditForm('khach-hang')">+ Thêm khách hàng</button>
+                    </div>
+                    <div class="table-frame" style="margin-top:15px;">
+                        <table><thead><tr><th>ID</th><th>Họ tên</th><th>Email</th><th>Số điện thoại</th><th>Vai trò</th><th>THAO TÁC</th></tr></thead><tbody id="customer-tbody"></tbody></table>
+                    </div>
+=======
+                    <h2>Quản lý khách hàng</h2>
+                    <div class="table-frame" style="margin-top:15px;"><table><thead><tr><th>ID</th><th>Họ tên</th><th>Email</th><th>Số điện thoại</th><th>Vai trò</th></tr></thead><tbody id="customer-tbody"></tbody></table></div>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                    <div class="pagination-container"><span id="customer-page-info"></span><div class="pagination-btns" id="customer-pagination"></div></div>
+                </div>
+            </div>
+
+            <!-- 5. DANH MỤC -->
+            <div id="danh-muc" class="page-section">
+                <div class="card">
+<<<<<<< HEAD
+                    <div class="card-header-flex">
+                        <div>
+                            <h2>Quản lý danh mục</h2>
+                            <p class="card-subtitle">Phân loại danh mục sản phẩm</p>
+                        </div>
+                        <button class="btn-primary-red" onclick="openEditForm('danh-muc')">+ Thêm danh mục</button>
+                    </div>
+                    <div class="table-frame" style="margin-top:15px;">
+                        <table><thead><tr><th>ID</th><th>Tên danh mục</th><th>Slug</th><th>Số lượng SP</th><th>Trạng thái</th><th>THAO TÁC</th></tr></thead><tbody id="category-tbody"></tbody></table>
+                    </div>
+=======
+                    <h2>Quản lý danh mục</h2>
+                    <div class="table-frame" style="margin-top:15px;"><table><thead><tr><th>ID</th><th>Tên danh mục</th><th>Slug</th><th>Số lượng SP</th><th>Trạng thái</th></tr></thead><tbody id="category-tbody"></tbody></table></div>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                    <div class="pagination-container"><span id="category-page-info"></span><div class="pagination-btns" id="category-pagination"></div></div>
+                </div>
+            </div>
+
+<<<<<<< HEAD
+            <!-- 6. THỐNG KÊ & CÀI ĐẶT -->
+            <div id="thong-ke" class="page-section">
+                <div class="card">
+                    <h2>Thống kê doanh thu</h2>
+                    <div class="table-frame" style="margin-top:15px;">
+                        <table><thead><tr><th>Ngày</th><th>Đơn hàng</th><th>Doanh thu</th></tr></thead><tbody id="stats-tbody"></tbody></table>
+                    </div>
+=======
+            <!-- 6. THỐNG KÊ -->
+            <div id="thong-ke" class="page-section">
+                <div class="card">
+                    <h2>Thống kê doanh thu theo ngày</h2>
+                    <div class="table-frame" style="margin-top:15px;"><table><thead><tr><th>Ngày</th><th>Số đơn hàng</th><th>Doanh thu</th></tr></thead><tbody id="stats-tbody"></tbody></table></div>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+                    <div class="pagination-container"><span id="stats-page-info"></span><div class="pagination-btns" id="stats-pagination"></div></div>
+                </div>
+            </div>
+
+<<<<<<< HEAD
+=======
+            <!-- 7. CÀI ĐẶT -->
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+            <div id="cai-dat" class="page-section">
+                <div class="card">
+                    <h2>Cài đặt hệ thống</h2>
+                    <form style="display:flex; flex-direction:column; gap:15px; margin-top:15px;">
+                        <input type="text" class="form-input" value="Vortex Gaming Store">
+                        <input type="text" class="form-input" value="support@vortexgaming.vn">
+                        <button type="button" class="btn-primary-red" style="width:150px;" onclick="alert('Đã lưu cài đặt!')">Lưu thay đổi</button>
+                    </form>
+                </div>
+            </div>
+
+<<<<<<< HEAD
+            <!-- ================= CÁC TRANG CHỈNH SỬA / THÊM MỚI CHI TIẾT ================= -->
+
+            <!-- Form Sửa/Thêm Sản Phẩm (Bản cập nhật chi tiết đầy đủ) -->
+            <div id="form-san-pham" class="page-section">
+                <div class="card">
+                    <div class="card-header-flex">
+                        <h2>Thêm / Chỉnh sửa sản phẩm</h2>
+                        <button class="btn-outline-sm" onclick="switchPage('san-pham', document.querySelectorAll('.sidebar-menu li')[1])">← Quay lại</button>
+                    </div>
+                    <form style="display:flex; flex-direction:column; gap:15px; margin-top:20px;">
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">Tên sản phẩm *</label><input type="text" class="form-input" value="PC Gaming Vortex i5 • RTX 4060"></div>
+                            <div class="form-group"><label class="form-label">Mã SKU *</label><input type="text" class="form-input" value="SKU-4060TI"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Danh mục sản phẩm *</label>
+                                <select class="form-select" style="width:100%">
+                                    <option>PC Gaming (Máy tính để bàn)</option>
+                                    <option>Laptop Gaming</option>
+                                    <option>Card màn hình (GPU)</option>
+                                    <option>CPU - Vi xử lý</option>
+                                    <option>Màn hình hiển thị</option>
+                                    <option>Bàn phím & Chuột</option>
+                                    <option>Tai nghe & Phụ kiện</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label class="form-label">Giá bán (đ)</label><input type="text" class="form-input" value="31.490.000"></div>
+                            <div class="form-group"><label class="form-label">Tồn kho</label><input type="number" class="form-input" value="128"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">Trạng thái</label><select class="form-select" style="width:100%"><option>Đang bán</option><option>Sắp hết hàng</option><option>Hết hàng</option></select></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Mô tả chi tiết</label><textarea class="form-input" style="height:90px;">Cấu hình chuyên game tối ưu cho đồ họa và Esport...</textarea></div>
+                        <div style="display:flex; gap:10px;">
+                            <button type="button" class="btn-primary-red" onclick="alert('Đã lưu sản phẩm thành công!'); switchPage('san-pham', document.querySelectorAll('.sidebar-menu li')[1]);">💾 Lưu sản phẩm</button>
+                            <button type="button" class="btn-outline-sm" onclick="switchPage('san-pham', document.querySelectorAll('.sidebar-menu li')[1])">Huỷ bỏ</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Form Sửa/Xử lý Đơn Hàng (Bản cập nhật chi tiết đầy đủ) -->
+            <div id="form-don-hang" class="page-section">
+                <div class="card">
+                    <div class="card-header-flex">
+                        <h2>Xử lý & Chỉnh sửa đơn hàng #DH1001</h2>
+                        <button class="btn-outline-sm" onclick="switchPage('don-hang', document.querySelectorAll('.sidebar-menu li')[2])">← Quay lại</button>
+                    </div>
+                    <form style="display:flex; flex-direction:column; gap:15px; margin-top:20px;">
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">Mã đơn hàng</label><input type="text" class="form-input" value="#DH1001" disabled style="background:#f3f4f6;"></div>
+                            <div class="form-group"><label class="form-label">Tên khách hàng</label><input type="text" class="form-input" value="Nguyễn Minh Anh"></div>
+                            <div class="form-group"><label class="form-label">Số điện thoại người nhận</label><input type="text" class="form-input" value="0909123456"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">📍 Địa chỉ giao hàng chi tiết *</label>
+                            <input type="text" class="form-input" value="123 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">Phương thức thanh toán</label><select class="form-select" style="width:100%"><option>COD (Thanh toán khi nhận hàng)</option><option>MoMo</option><option>VNPay</option><option>Chuyển khoản ngân hàng</option></select></div>
+                            <div class="form-group"><label class="form-label">Tổng tiền đơn hàng</label><input type="text" class="form-input" value="24.990.000đ" disabled style="background:#f3f4f6;"></div>
+                            <div class="form-group"><label class="form-label">Trạng thái đơn hàng</label><select class="form-select" style="width:100%"><option>⏳ Chờ xác nhận</option><option>🚚 Đang giao hàng</option><option>✅ Hoàn thành</option><option>❌ Đã hủy</option></select></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Ghi chú vận chuyển</label><textarea class="form-input" style="height:70px;">Giao hàng giờ hành chính, gọi trước khi giao.</textarea></div>
+                        <div style="display:flex; gap:10px;">
+                            <button type="button" class="btn-primary-red" onclick="alert('Đã cập nhật đơn hàng & địa chỉ giao hàng thành công!'); switchPage('don-hang', document.querySelectorAll('.sidebar-menu li')[2]);">💾 Cập nhật đơn hàng</button>
+                            <button type="button" class="btn-outline-sm" onclick="switchPage('don-hang', document.querySelectorAll('.sidebar-menu li')[2])">Huỷ bỏ</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Form Sửa/Thêm Khách Hàng -->
+            <div id="form-khach-hang" class="page-section">
+                <div class="card">
+                    <div class="card-header-flex">
+                        <h2>Thêm / Chỉnh sửa khách hàng</h2>
+                        <button class="btn-outline-sm" onclick="switchPage('khach-hang', document.querySelectorAll('.sidebar-menu li')[3])">← Quay lại</button>
+                    </div>
+                    <form style="display:flex; flex-direction:column; gap:15px; margin-top:20px;">
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">Họ tên</label><input type="text" class="form-input" value="Nguyễn Văn A"></div>
+                            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" value="nguyenvana@gmail.com"></div>
+                        </div>
+                        <div style="display:flex; gap:10px;"><button type="button" class="btn-primary-red" onclick="alert('Lưu khách hàng thành công!'); switchPage('khach-hang', document.querySelectorAll('.sidebar-menu li')[3]);">💾 Lưu</button><button type="button" class="btn-outline-sm" onclick="switchPage('khach-hang', document.querySelectorAll('.sidebar-menu li')[3])">Huỷ</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Form Sửa/Thêm Danh Mục -->
+            <div id="form-danh-muc" class="page-section">
+                <div class="card">
+                    <div class="card-header-flex">
+                        <h2>Thêm / Chỉnh sửa danh mục</h2>
+                        <button class="btn-outline-sm" onclick="switchPage('danh-muc', document.querySelectorAll('.sidebar-menu li')[4])">← Quay lại</button>
+                    </div>
+                    <form style="display:flex; flex-direction:column; gap:15px; margin-top:20px;">
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">Tên danh mục</label><input type="text" class="form-input" value="PC Gaming"></div>
+                            <div class="form-group"><label class="form-label">Slug URL</label><input type="text" class="form-input" value="pc-gaming"></div>
+                        </div>
+                        <div style="display:flex; gap:10px;"><button type="button" class="btn-primary-red" onclick="alert('Lưu danh mục thành công!'); switchPage('danh-muc', document.querySelectorAll('.sidebar-menu li')[4]);">💾 Lưu</button><button type="button" class="btn-outline-sm" onclick="switchPage('danh-muc', document.querySelectorAll('.sidebar-menu li')[4])">Huỷ</button></div>
+                    </form>
+                </div>
+            </div>
+
+        </div> <!-- Đóng thẻ content -->
+    </div> <!-- Đóng thẻ main-wrapper -->
+    <script src="script.js"></script>
+</body>
+</html>
+=======
+        </div>
+    </div>
+
+    <!-- Tách file script riêng -->
+    <script src="script.js"></script>
+</body>
+</html>
+>>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4

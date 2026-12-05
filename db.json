@@ -1,0 +1,134 @@
+{
+  "categories": [
+    { "id": 1, "icon": "🖥️", "name": "PC Gaming", "desc": "72 cấu hình" },
+    { "id": 2, "icon": "🎮", "name": "PlayStation", "desc": "Máy & game" },
+    { "id": 3, "icon": "🕹️", "name": "Nintendo Switch", "desc": "Chơi mọi nơi" },
+    { "id": 4, "icon": "🎯", "name": "Game bản quyền", "desc": "350+ tựa game" },
+    { "id": 5, "icon": "🎧", "name": "Tai nghe", "desc": "Âm thanh chuyên" },
+    { "id": 6, "icon": "⌨️", "name": "Bàn phím", "desc": "Cơ & low-profile" }
+  ],
+  "bestSellers": [
+    {
+      "id": 1,
+      "category": "PC Gaming",
+      "name": "PC Vortex Nova R7 - RTX 4070 SUPER (Dữ liệu ảo)",
+      "price": "29.990.000đ",
+      "oldPrice": "32.990.000đ",
+      "badge": "-9%",
+      "image": "https://haloshop.vn/wp-content/uploads/2025/02/microsoft_surface_laptop_5_15-700x700-1.jpg"
+    },
+    {
+      "id": 2,
+      "category": "PlayStation",
+      "name": "PlayStation 5 Slim Digital Edition (Dữ liệu ảo)",
+      "price": "11.990.000đ",
+      "oldPrice": "12.490.000đ",
+      "badge": "Bán chạy",
+      "image": "https://haloshop.vn/wp-content/uploads/2025/02/Playstation-Portal-Midnight-Black-For-PS5.webp"
+    },
+    {
+      "id": 3,
+      "category": "Nintendo Switch",
+      "name": "Nintendo Switch OLED Neon (Dữ liệu ảo)",
+      "price": "8.490.000đ",
+      "oldPrice": "9.290.000đ",
+      "badge": "Quà tặng",
+      "image": "https://haloshop.vn/wp-content/uploads/2025/02/Nintendo-Switch-OLED-model-with-White-Joy-Con-Anima-5-1.jpg"
+    },
+    {
+      "id": 4,
+      "category": "Phụ kiện",
+      "name": "Tai nghe SteelSeries Arctis Nova 7 (Dữ liệu ảo)",
+      "price": "4.290.000đ",
+      "oldPrice": "4.990.000đ",
+      "badge": "-14%",
+      "image": "https://haloshop.vn/wp-content/uploads/2025/02/bose-noise-cancelling-headphones-700-black-700x700-1.jpg"
+    }
+  ],
+  "newGames": [
+    {
+      "id": 1,
+      "category": "Game PS5",
+      "name": "Final Fantasy VII Rebirth - PS5",
+      "price": "1.880.000đ",
+      "badge": "Mới",
+      "image": "https://haloshop.vn/wp-content/uploads/2026/02/Thiet-ke-chua-co-ten-48.webp"
+    },
+    {
+      "id": 2,
+      "category": "Game thể thao",
+      "name": "EA SPORTS FC - PS5",
+      "price": "1.590.000đ",
+      "badge": "Hot",
+      "image": "https://haloshop.vn/wp-content/uploads/2026/08/Thiet-ke-chua-co-ten-2026-08-11T103220.665.webp"
+    }
+  ],
+  "consoles": [
+    {
+      "id": "cs1",
+      "category": "PlayStation",
+      "name": "PlayStation 5 Slim Digital Edition",
+      "price": "11.990.000đ",
+      "oldPrice": "13.490.000đ",
+      "badge": "Bán chạy",
+      "image": "https://unsplash.com"
+    },
+    {
+      "id": "cs2",
+      "category": "Nintendo Switch",
+      "name": "Nintendo Switch OLED Neon",
+      "price": "8.490.000đ",
+      "oldPrice": "9.290.000đ",
+      "badge": "Quà tặng",
+      "image": "https://unsplash.com"
+    },
+    {
+      "id": "cs3",
+      "category": "PlayStation",
+      "name": "PlayStation 5 Pro - 2TB",
+      "price": "21.990.000đ",
+      "oldPrice": "23.490.000đ",
+      "badge": "Hot",
+      "image": "https://unsplash.com"
+    },
+    {
+      "id": "cs4",
+      "category": "Nintendo Switch",
+      "name": "Switch OLED Mario Red Edition",
+      "price": "8.290.000đ",
+      "oldPrice": "9.290.000đ",
+      "badge": "Giới hạn",
+      "image": "https://unsplash.com"
+    }
+  ],
+  "articles": [
+    {
+      "id": 1,
+      "category": "Không gian gaming",
+      "title": "Góc máy tối giản: Setup gaming hiện đại",
+      "desc": "5 cách tối ưu góc chơi game của bạn.",
+      "image": "https://haloshop.vn/wp-content/uploads/2026/10/800x800px-30.jpg"
+    },
+    {
+      "id": "ar1",
+      "category": "Không gian gaming",
+      "title": "Góc máy tối giản: 5 cách đi dây sạch và đẹp",
+      "desc": "1 phút đọc • 28/08/2026",
+      "image": "https://unsplash.com"
+    },
+    {
+      "id": "ar2",
+      "category": "Tư vấn chọn mua",
+      "title": "Chọn PS5 Slim hay PS5 Pro trong năm 2026?",
+      "desc": "3 phút đọc • 15/09/2026",
+      "image": "https://unsplash.com"
+    },
+    {
+      "id": "ar3",
+      "category": "Game hay",
+      "title": "Top game co-op cuối tuần dành cho nhóm bạn",
+      "desc": "5 phút đọc • 25/09/2026",
+      "image": "https://unsplash.com"
+    }
+  ]
+}
