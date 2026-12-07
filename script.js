@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+HEAD
 function switchPage(pageId, element) {
     const sections = document.querySelectorAll('.page-section');
     sections.forEach(sec => sec.classList.remove('active'));
@@ -64,7 +64,7 @@ function renderPaginationTable(dataArray, tbodyId, infoId, paginationId, rowTemp
         let btnHtml = '';
         for (let i = 1; i <= totalPages; i++) {
             btnHtml += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="window.changePage_${tbodyId}(${i})">${i}</button>`;
-=======
+        }
 // ==========================================
 // VORTEX GAMING - ADMIN PANEL SCRIPT
 // ==========================================
@@ -206,12 +206,12 @@ function renderTablePagination(data, tbodyId, pageInfoId, paginationId, renderRo
         let btnHtml = '';
         for (let i = 1; i <= totalPages; i++) {
             btnHtml += `<button class="${i === currentPage ? 'active' : ''}" onclick="window.paginate_${tbodyId}(${i})">${i}</button>`;
->>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
+
         }
         document.getElementById(paginationId).innerHTML = btnHtml;
     }
 
-<<<<<<< HEAD
+HEAD
     window[`changePage_${tbodyId}`] = function(page) {
         displayPage(page);
     };
@@ -293,10 +293,9 @@ window.addEventListener('DOMContentLoaded', () => {
     renderPaginationTable(statsData, 'stats-tbody', 'stats-page-info', 'stats-pagination', (item) => `
         <tr><td>${item.date}</td><td>${item.orders}</td><td><strong>${item.rev}</strong></td></tr>
     `);
-=======
     window[`paginate_${tbodyId}`] = displayPage;
     displayPage(1);
-}
+},
 
 // Khởi chạy khi trang tải xong
 window.addEventListener('DOMContentLoaded', () => {
@@ -347,5 +346,5 @@ window.addEventListener('DOMContentLoaded', () => {
     renderTablePagination(stats, 'stats-tbody', 'stats-page-info', 'stats-pagination', s => `
         <tr><td>${s.date}</td><td>${s.orders} đơn hàng</td><td><strong>${s.revenue}</strong></td></tr>
     `, 5);
->>>>>>> 050c4cf9286cb97720593df7387164886c4f93f4
-});
+
+}));
