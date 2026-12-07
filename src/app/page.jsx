@@ -1,6 +1,8 @@
 
 "use client";
-
+import ProductDetail from "../components/ProductDetail";
+import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import {
   Search,
@@ -161,6 +163,7 @@ const money = (value) =>
 
 export default function HomePage() {
   const [keyword, setKeyword] = useState("");
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeCategory, setActiveCategory] = useState("Tất cả");
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
@@ -193,6 +196,62 @@ export default function HomePage() {
     });
   };
 
+  const addProductQuantity = (product, quantity) => {
+    try {
+      // Lấy giỏ hàng hiện tại từ localStorage
+      const currentCart = JSON.parse(
+        localStorage.getItem("vlxd_cart") || "[]"
+      );
+
+      // Kiểm tra sản phẩm đã tồn tại chưa
+      const found = currentCart.find(
+        (item) => String(item.id) === String(product.id)
+      );
+
+      let updatedCart;
+
+      if (found) {
+        // Nếu có rồi thì cộng số lượng
+        updatedCart = currentCart.map((item) =>
+          String(item.id) === String(product.id)
+            ? {
+              ...item,
+              quantity: Number(item.quantity) + Number(quantity),
+            }
+            : item
+        );
+      } else {
+        // Nếu chưa có thì thêm sản phẩm mới
+        updatedCart = [
+          ...currentCart,
+          {
+            ...product,
+            id: product.id,
+            name: product.name,
+            image: product.image,
+            price: product.price,
+            unit: product.unit,
+            quantity: Number(quantity),
+          },
+        ];
+      }
+
+      // Lưu giỏ hàng
+      localStorage.setItem("vlxd_cart", JSON.stringify(updatedCart));
+
+      // Cập nhật giao diện React
+      setCart(updatedCart);
+
+      // Thông báo giỏ hàng thay đổi
+      window.dispatchEvent(new Event("cartUpdated"));
+
+      alert("Đã thêm sản phẩm vào giỏ hàng!");
+    } catch (error) {
+      console.error("Lỗi thêm giỏ hàng:", error);
+      alert("Không thể thêm sản phẩm vào giỏ hàng!");
+    }
+  };
+
   const changeQuantity = (id, amount) => {
     setCart((prev) =>
       prev
@@ -214,6 +273,15 @@ export default function HomePage() {
     (total, item) => total + item.price * item.quantity,
     0
   );
+  if (selectedProduct) {
+    return (
+      <ProductDetail
+        product={selectedProduct}
+        onBack={() => setSelectedProduct(null)}
+        onAddToCart={addProductQuantity}
+      />
+    );
+  }
 
   return (
     <main className="site">
@@ -286,34 +354,34 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-overlay" />
         <div className="container hero-inner">
-          
-<div className="hero-content">
-  <div className="hero-label">
-    GẠCH MEN - THIẾT BỊ VỆ SINH CAO CẤP
-  </div>
 
-  <h1>
-    KHÔNG GIAN SANG TRỌNG
-    <br />
-    <span>CHẤT LƯỢNG BỀN LÂU</span>
-  </h1>
+          <div className="hero-content">
+            <div className="hero-label">
+              GẠCH MEN - THIẾT BỊ VỆ SINH CAO CẤP
+            </div>
 
-  <p>
-    Chuyên cung cấp gạch men, gạch bóng kính, gạch ốp lát
-    và thiết bị vệ sinh. Đa dạng mẫu mã, kích thước,
-    giá cả cạnh tranh, giao hàng tận nơi.
-  </p>
+            <h1>
+              KHÔNG GIAN SANG TRỌNG
+              <br />
+              <span>CHẤT LƯỢNG BỀN LÂU</span>
+            </h1>
 
-  <a href="#products" className="primary-button">
-    KHÁM PHÁ SẢN PHẨM <ChevronRight size={19} />
-  </a>
+            <p>
+              Chuyên cung cấp gạch men, gạch bóng kính, gạch ốp lát
+              và thiết bị vệ sinh. Đa dạng mẫu mã, kích thước,
+              giá cả cạnh tranh, giao hàng tận nơi.
+            </p>
 
-  <div className="hero-numbers">
-    <div><strong>500+</strong><span>Mẫu gạch đẹp</span></div>
-    <div><strong>100+</strong><span>Thiết bị vệ sinh</span></div>
-    <div><strong>24/7</strong><span>Hỗ trợ khách hàng</span></div>
-  </div>
-</div>
+            <a href="#products" className="primary-button">
+              KHÁM PHÁ SẢN PHẨM <ChevronRight size={19} />
+            </a>
+
+            <div className="hero-numbers">
+              <div><strong>500+</strong><span>Mẫu gạch đẹp</span></div>
+              <div><strong>100+</strong><span>Thiết bị vệ sinh</span></div>
+              <div><strong>24/7</strong><span>Hỗ trợ khách hàng</span></div>
+            </div>
+          </div>
 
         </div>
       </section>
@@ -363,7 +431,6 @@ export default function HomePage() {
         <div className="category-grid">
           {categories.map((category) => {
             const Icon = category.icon;
-
             return (
               <button
                 className="category-card"
@@ -412,12 +479,20 @@ export default function HomePage() {
           {filteredProducts.length > 0 ? (
             <div className="product-grid">
               {filteredProducts.map((product) => (
-                <article className="product-card" key={product.id}>
-                  <div className="product-image">
-                    <span className="product-tag">{product.tag}</span>
-                    <img src={product.image} alt={product.name} />
-                  </div>
 
+                <article
+                  className="product-card"
+                  key={product.id}
+                  onClick={() => setSelectedProduct(product)}
+                  style={{ cursor: "pointer" }}
+                >
+                  {/* HÌNH ẢNH SẢN PHẨM */}
+                  <div className="product-image">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                    />
+                  </div>
                   <div className="product-info">
                     <span className="product-unit">{product.unit}</span>
                     <h3>{product.name}</h3>
@@ -514,7 +589,14 @@ export default function HomePage() {
                 <div className="cart-list">
                   {cart.map((item) => (
                     <div className="cart-row" key={item.id}>
-                      <img src={item.image} alt={item.name} />
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        width={80}
+                        height={80}
+                        sizes="80px"
+                        unoptimized
+                      />
                       <div className="cart-row-info">
                         <strong>{item.name}</strong>
                         <b>{money(item.price)}</b>
@@ -536,9 +618,13 @@ export default function HomePage() {
                   <span>Tổng tiền</span>
                   <strong>{money(cartTotal)}</strong>
                 </div>
-                <button className="checkout-button">
-                  TIẾP TỤC MUA HÀNG
-                </button>
+                <Link
+                  href="/checkout"
+                  className="checkout-button"
+                  onClick={() => setShowCart(false)}
+                >
+                  TIẾN HÀNH THANH TOÁN
+                </Link>
               </>
             )}
           </div>
