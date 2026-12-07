@@ -1,7 +1,6 @@
 
 "use client";
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Search,
   ShoppingCart,
@@ -160,6 +159,7 @@ const money = (value) =>
   new Intl.NumberFormat("vi-VN").format(value) + "đ";
 
 export default function HomePage() {
+  const [showSidebar, setShowSidebar] = useState(false);
   const [keyword, setKeyword] = useState("");
   const [activeCategory, setActiveCategory] = useState("Tất cả");
   const [cart, setCart] = useState([]);
@@ -215,6 +215,45 @@ export default function HomePage() {
     0
   );
 
+  const selectCategory = (categoryName) => {
+    setActiveCategory(categoryName);
+    setKeyword("");
+    setShowSidebar(false);
+
+    document.getElementById("products")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
+  const getCategoryCount = (categoryName) => {
+    if (categoryName === "Tất cả") {
+      return products.length;
+    }
+
+    return products.filter(
+      (product) => product.category === categoryName
+    ).length;
+  };
+  useEffect(() => {
+    if (!showSidebar && !showCart) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowSidebar(false);
+        setShowCart(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showSidebar, showCart]);
   return (
     <main className="site">
       {/* TOP BAR */}
@@ -237,7 +276,13 @@ export default function HomePage() {
             </div>
           </a>
 
-          <button className="menu-button">
+          <button
+            type="button"
+            className="menu-button"
+            onClick={() => setShowSidebar(true)}
+            aria-expanded={showSidebar}
+            aria-controls="category-sidebar"
+          >
             <Menu size={19} />
             Danh mục
           </button>
@@ -286,34 +331,34 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-overlay" />
         <div className="container hero-inner">
-          
-<div className="hero-content">
-  <div className="hero-label">
-    GẠCH MEN - THIẾT BỊ VỆ SINH CAO CẤP
-  </div>
 
-  <h1>
-    KHÔNG GIAN SANG TRỌNG
-    <br />
-    <span>CHẤT LƯỢNG BỀN LÂU</span>
-  </h1>
+          <div className="hero-content">
+            <div className="hero-label">
+              GẠCH MEN - THIẾT BỊ VỆ SINH CAO CẤP
+            </div>
 
-  <p>
-    Chuyên cung cấp gạch men, gạch bóng kính, gạch ốp lát
-    và thiết bị vệ sinh. Đa dạng mẫu mã, kích thước,
-    giá cả cạnh tranh, giao hàng tận nơi.
-  </p>
+            <h1>
+              KHÔNG GIAN SANG TRỌNG
+              <br />
+              <span>CHẤT LƯỢNG BỀN LÂU</span>
+            </h1>
 
-  <a href="#products" className="primary-button">
-    KHÁM PHÁ SẢN PHẨM <ChevronRight size={19} />
-  </a>
+            <p>
+              Chuyên cung cấp gạch men, gạch bóng kính, gạch ốp lát
+              và thiết bị vệ sinh. Đa dạng mẫu mã, kích thước,
+              giá cả cạnh tranh, giao hàng tận nơi.
+            </p>
 
-  <div className="hero-numbers">
-    <div><strong>500+</strong><span>Mẫu gạch đẹp</span></div>
-    <div><strong>100+</strong><span>Thiết bị vệ sinh</span></div>
-    <div><strong>24/7</strong><span>Hỗ trợ khách hàng</span></div>
-  </div>
-</div>
+            <a href="#products" className="primary-button">
+              KHÁM PHÁ SẢN PHẨM <ChevronRight size={19} />
+            </a>
+
+            <div className="hero-numbers">
+              <div><strong>500+</strong><span>Mẫu gạch đẹp</span></div>
+              <div><strong>100+</strong><span>Thiết bị vệ sinh</span></div>
+              <div><strong>24/7</strong><span>Hỗ trợ khách hàng</span></div>
+            </div>
+          </div>
 
         </div>
       </section>
@@ -456,7 +501,91 @@ export default function HomePage() {
         </div>
         <div className="promotion-art">🏗️</div>
       </section>
+      {/* CATEGORY SIDEBAR */}
+      {/* CATEGORY SIDEBAR */}
+      <div
+        className={`sidebar-overlay ${showSidebar ? "sidebar-open" : ""}`}
+        onClick={() => setShowSidebar(false)}
+        aria-hidden="true"
+      />
 
+      <aside
+        id="category-sidebar"
+        className={`category-sidebar ${showSidebar ? "sidebar-open" : ""}`}
+        aria-label="Danh mục sản phẩm"
+        inert={!showSidebar}
+      >
+        {/* SIDEBAR HEADER */}
+        <div className="sidebar-header">
+          <div className="sidebar-title">
+            <Menu size={22} />
+            <h3>DANH MỤC SẢN PHẨM</h3>
+          </div>
+
+          <button
+            className="sidebar-close"
+            onClick={() => setShowSidebar(false)}
+            aria-label="Đóng danh mục"
+          >
+            <X size={24} />
+          </button>
+        </div>
+
+        {/* SIDEBAR CONTENT */}
+        <div className="sidebar-content">
+
+          {/* TẤT CẢ SẢN PHẨM */}
+          <button
+            className={`sidebar-item ${activeCategory === "Tất cả" ? "selected" : ""
+              }`}
+            onClick={() => selectCategory("Tất cả")}
+          >
+            <Grid3X3 size={21} />
+
+            <span className="sidebar-item-name">
+              Tất cả sản phẩm
+            </span>
+
+            <span className="sidebar-count">
+              {products.length}
+            </span>
+
+            <ChevronRight size={16} />
+          </button>
+
+          {/* DANH MỤC SẢN PHẨM */}
+          {categories.map((category) => {
+            const Icon = category.icon;
+
+            return (
+              <button
+                key={category.name}
+                className={`sidebar-item ${activeCategory === category.name
+                  ? "selected"
+                  : ""
+                  }`}
+                onClick={() => selectCategory(category.name)}
+              >
+                <Icon size={21} />
+
+                <div className="sidebar-item-info">
+                  <span className="sidebar-item-name">
+                    {category.name}
+                  </span>
+
+                  <small>{category.count}</small>
+                </div>
+
+                <span className="sidebar-count">
+                  {getCategoryCount(category.name)}
+                </span>
+
+                <ChevronRight size={16} />
+              </button>
+            );
+          })}
+        </div>
+      </aside>
       {/* FOOTER */}
       <footer className="footer">
         <div className="container footer-grid">
@@ -494,7 +623,6 @@ export default function HomePage() {
           © 2026 VLXD STORE. All rights reserved.
         </div>
       </footer>
-
       {/* CART DRAWER */}
       {showCart && (
         <div className="cart-overlay" onClick={() => setShowCart(false)}>
